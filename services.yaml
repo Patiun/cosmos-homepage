@@ -1,0 +1,153 @@
+- Infrastructure & Routing:
+    - Portainer:
+        icon: portainer
+        href: https://portainer.patiun.com
+        description: Container Management
+        ping: portainer.patiun.com
+        container: portainer
+        widget:
+          type: portainer
+          url: https://portainer:9443 # Internal URL
+          env: 3 # Assuming local environment is ID 1
+          key: {{HOMEPAGE_VAR_KEY_PORTAINER}}
+    - Dozzle:
+        icon: dozzle
+        href: https://dozzle.patiun.com
+        description: Real-time Docker Logs
+        ping: dozzle.patiun.com
+        container: dozzle
+    - Asset Server:
+        icon: mdi-server
+        href: https://cdn.patiun.com
+        description: Static Asset Hosting
+        ping: cdn.patiun.com
+        container: asset-server
+
+- Networking & Security:
+    - Pi-hole:
+        icon: pi-hole
+        href: https://pihole.patiun.com/admin/
+        description: Network Ad-Blocking
+        ping: pihole.patiun.com
+        container: pihole
+        widget:
+          type: pihole
+          url: http://pihole:80
+          version: 6
+          key: {{HOMEPAGE_VAR_KEY_PIHOLE}}
+    - Ngingx Proxy Manager:
+        icon: nginx-proxy-manager
+        href: https://npm.patiun.com
+        description: Reverse Proxy Management
+        ping: npm.patiun.com
+        container: nginx-proxy-manager
+    - Tailscale:
+        icon: si-tailscale
+        href: https://login.tailscale.com/admin/machines
+        description: Mesh Network
+        widget:
+          type: tailscale
+          deviceid: {{HOMEPAGE_VAR_KEY_TAILSCALE_DEVICEID}}
+          key: {{HOMEPAGE_VAR_KEY_TAILSCALE}}
+
+- AI & Development:
+    - OpenClaw Swarm:
+        icon: mdi-brain # You can use standard mdi or si icons
+        href: https://brain.patiun.com
+        description: AI Swarm Gateway
+        ping: brain.patiun.com
+        container: openclaw
+    - n8n Automation:
+        icon: n8n
+        href: https://n8n.patiun.com
+        description: Workflow Automation
+        ping: n8n.patiun.com
+        container: n8n
+    - Gitea:
+        icon: gitea
+        href: https://gitea.patiun.com
+        description: Git Repository
+        ping: gitea.patiun.com
+        container: gitea
+        widget:
+          type: gitea
+          url: http://gitea:3000
+          key: {{HOMEPAGE_VAR_KEY_GITEA}}
+
+- Home & Productivity:
+    - Home Assistant:
+        icon: home-assistant
+        href: https://home.patiun.com
+        description: Smart Home Hub
+        ping: home.patiun.com
+        gontainer: haas
+        widget:
+          type: homeassistant
+          url: http://100.99.111.16:8123 # Tailscale IP
+          key: {{HOMEPAGE_VAR_KEY_HOME_ASSISTANT}}
+    - Nextcloud:
+        icon: nextcloud
+        href: https://cloud.patiun.com
+        description: Personal Cloud Storage
+        ping: cloud.patiun.com
+        container: nextcloud
+        widget:
+          type: nextcloud
+          url: http://nextcloud:80
+          username: Antares
+          password: {{HOMEPAGE_VAR_KEY_NEXTCLOUD}}
+    - Vikunja:
+        icon: vikunja
+        href: https://boards.patiun.com
+        description: Task Management
+        ping: boards.patiun.com
+        container: vikunja
+        widget:
+          type: vikunja
+          url: http://vikunja:3456
+          key: {{HOMEPAGE_VAR_KEY_VIKUNJA}}
+          #enableTaskList: true # Displays the next 5 upcoming tasks
+          version: 2
+
+- Media & Hobbies:
+    - Foundry VTT:
+        icon: si-foundryvirtualtabletop
+        href: https://table.patiun.com
+        description: Tabletop RPG Platform
+        ping: table.patiun.com
+        container: foundry
+    - Kavita:
+        icon: sh-kavita.png
+        href: https://books.patiun.com
+        description: Reading Server
+        ping: books.patiun.com
+        container: kavita
+    - BevTracker:
+        icon: mdi-cup-water
+        href: https://bevtracker.patiun.com
+        description: Intake Logging
+        ping: https://bevtracker.patiun.com/api/v1/health
+        container: cosmos-health-omnitrack
+        widget:
+            type: customapi
+            url: http://cosmos-health-omnitrack:5480/api/v1/today
+            mappings:
+                - field: total_ml
+                  label: ml Today
+                - field: caffeine_mg
+                  label: Caffeine (mg)
+                - field: sugar_g
+                  label: Sugar (g)
+    - Bambu P1S:
+        icon: mdi-printer-3d
+        href: https://makerworld.com/en
+        description: 3D Printer Status
+        widget:
+          type: homeassistant
+          url: http://100.99.111.16:8123 # Your internal HA address
+          key: {{HOMEPAGE_VAR_KEY_HOME_ASSISTANT}}
+          custom:
+            - state: sensor.p1s_01p00c580901879_print_status # Replace with your actual HA entity ID
+              label: Status
+            - state: sensor.p1s_01p00c580901879_print_progress # Replace with your actual HA entity ID
+              label: Progress

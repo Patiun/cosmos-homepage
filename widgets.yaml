@@ -1,0 +1,19 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/info-widgets/
+
+- resources:
+    cpu: true
+    memory: true
+    disk: /
+
+- search:
+    provider: duckduckgo
+    target: _blank
+    
+- openmeteo:
+    label: Weather
+    latitude: 39.9526
+    longitude: -75.1652
+    timezone: America/New_York
+    units: imperial

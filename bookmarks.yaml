@@ -1,0 +1,50 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/bookmarks
+
+- Developer:
+    - Github:
+        - abbr: GH
+          href: https://github.com/
+    - SquareSpace:
+        - abbr: DNS
+          href: https://account.squarespace.com/domains/managed/patiun.com/dns/dns-settings
+    - DuckDNS:
+        - abbr: DD
+          href: https://www.duckdns.org/
+
+- Social:
+    - Reddit:
+        - abbr: RE
+          href: https://reddit.com/
+
+- Entertainment:
+    - YouTube:
+        - abbr: YT
+          href: https://youtube.com/
+    - Netflix:
+        - abbr: NF
+          href: https://netflix.com/
+    - Disney+:
+        - abbr: DP
+          href: https://disneyplus.com/
+    - HBO Max:
+        - abbr: HB
+          href: https://hbomax.com/
+    - Crunchyroll:
+        - abbr: CR
+          href: https://crunchyroll.com/
+    - Hulu:
+        - abbr: HU
+          href: https://hulu.com/
+
+- AI:
+    - Gemini:
+        - abbr: GE
+          href: https://gemini.google.com/app
+    - Z.ai:
+        - abbr: ZA
+          href: https://z.ai/manage-apikey/subscription
+    - Gemini Usage:
+        - abbr: GU
+          href: https://aistudio.google.com/spend?project=gen-lang-client-0484584477
